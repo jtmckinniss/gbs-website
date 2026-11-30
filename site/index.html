@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&amp;family=Gluten:wght@100..900&amp;family=Montserrat:wght@400;500;600;700;800&amp;display=swap">
-<link rel="stylesheet" href="gbs-site.css?v=20261130pj">
+<link rel="stylesheet" href="gbs-site.css?v=20261130pj2">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -206,7 +206,7 @@
     <div class="center pj-head">
       <h2 class="h2">What progress looks like</h2>
       <p class="hand pj-hint">(hint: it's not perfection)</p>
-      <p class="lede">Success is fewer reactions, shorter recovery and calmer days for your dog and your family. Move through one family's journey to see how small wins add up.</p>
+      <p class="lede">Success is fewer reactions, shorter recovery and calmer days for your dog and your family. Here's how small wins add up over one family's journey.</p>
     </div>
     <div class="pj" id="pj">
       <div class="pj-photo">
@@ -216,15 +216,10 @@
       </div>
       <div class="pj-panel">
         <p class="eyebrow pj-eyebrow">An example journey</p>
-        <div class="pj-track">
-          <label class="sr-only" for="pj-range">Time in care</label>
-          <input type="range" id="pj-range" min="0" max="4" step="1" value="0" aria-valuetext="Week 1">
-          <div class="pj-stops"><button type="button" class="pj-stop" data-i="0">Week 1</button><button type="button" class="pj-stop" data-i="1">Month 1</button><button type="button" class="pj-stop" data-i="2">Month 2</button><button type="button" class="pj-stop" data-i="3">Month 4</button><button type="button" class="pj-stop" data-i="4">Month 6</button></div>
-        </div>
-        <p class="pj-cap" id="pj-cap" aria-live="polite"></p>
+        <div class="pj-track" aria-hidden="true"><div class="pj-bar"><span class="pj-bar-fill"></span><span class="pj-bar-dot"></span></div><div class="pj-stops"><span class="pj-stop" data-i="0">Week 1</span><span class="pj-stop" data-i="1">Month 1</span><span class="pj-stop" data-i="2">Month 2</span><span class="pj-stop" data-i="3">Month 4</span><span class="pj-stop" data-i="4">Month 6</span></div></div>
+        <p class="pj-cap" id="pj-cap"></p>
         <ul class="pj-wins" aria-label="Small wins"><li class="pj-win" data-at="1"><span class="pj-box"><svg class="pj-tick" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13 C 6 15, 8 17, 9.5 19 C 12 13, 16 8, 21 4"/></svg></span><span class="pj-txt">Took a treat at the vet</span></li><li class="pj-win" data-at="1"><span class="pj-box"><svg class="pj-tick" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13 C 6 15, 8 17, 9.5 19 C 12 13, 16 8, 21 4"/></svg></span><span class="pj-txt">Settled when the doorbell rang</span></li><li class="pj-win" data-at="2"><span class="pj-box"><svg class="pj-tick" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13 C 6 15, 8 17, 9.5 19 C 12 13, 16 8, 21 4"/></svg></span><span class="pj-txt">Bounced back faster after a bark</span></li><li class="pj-win" data-at="3"><span class="pj-box"><svg class="pj-tick" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13 C 6 15, 8 17, 9.5 19 C 12 13, 16 8, 21 4"/></svg></span><span class="pj-txt">Walked past the neighbor's dog</span></li><li class="pj-win" data-at="4"><span class="pj-box"><svg class="pj-tick" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13 C 6 15, 8 17, 9.5 19 C 12 13, 16 8, 21 4"/></svg></span><span class="pj-txt">Loose leash for a whole block</span></li><li class="pj-win" data-at="4"><span class="pj-box"><svg class="pj-tick" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13 C 6 15, 8 17, 9.5 19 C 12 13, 16 8, 21 4"/></svg></span><span class="pj-txt">Napped while we were out</span></li></ul>
         <div class="pj-foot">
-          <button type="button" class="btn btn-line-dark pj-play" id="pj-play">Play the journey</button>
           <p class="tiny muted pj-note">Every dog's timeline is different.</p>
         </div>
       </div>
@@ -235,44 +230,39 @@
 <script>
 (function () {
   var root = document.getElementById('pj'); if (!root) return;
-  var range = document.getElementById('pj-range'), cap = document.getElementById('pj-cap');
-  var stamp = root.querySelector('.pj-stamp'), ring = root.querySelector('.pj-ring-fg');
-  var stops = root.querySelectorAll('.pj-stop'), wins = root.querySelectorAll('.pj-win'), play = document.getElementById('pj-play');
+  var cap = document.getElementById('pj-cap'), stamp = root.querySelector('.pj-stamp'), ring = root.querySelector('.pj-ring-fg');
+  var stops = root.querySelectorAll('.pj-stop'), wins = root.querySelectorAll('.pj-win');
   var LABEL = ['Week 1', 'Month 1', 'Month 2', 'Month 4', 'Month 6'];
   var CAP = [
-    'Day one isn\u2019t about fixing anything. It\u2019s about understanding your dog and building a plan together.',
+    'Day one isn’t about fixing anything. It’s about understanding your dog and building a plan together.',
     'The first wins are small, and they count.',
     'Hard days still happen. Your dog bounces back faster.',
     'Moments that used to be hard start to feel manageable.',
     'Calmer days are the new normal. Real impact is measured in months, not days.'
   ];
-  var timer = null;
-  function set(i) {
-    i = Math.max(0, Math.min(4, +i));
-    range.value = i; range.setAttribute('aria-valuetext', LABEL[i]);
-    range.style.setProperty('--pj-fill', (i / 4 * 100) + '%');
-    cap.textContent = CAP[i];
+  var cur = -1;
+  function set(i, p) {
+    root.style.setProperty('--pj-p', (p * 100).toFixed(1) + '%');
+    ring.style.strokeDashoffset = String(100 - (6 + p * 94));
+    if (i === cur) return; cur = i;
+    cap.classList.remove('is-in'); void cap.offsetWidth; cap.textContent = CAP[i]; cap.classList.add('is-in');
     stamp.textContent = LABEL[i].toLowerCase();
-    ring.style.strokeDashoffset = String(100 - (8 + i / 4 * 92));
-    stops.forEach(function (b, k) { b.classList.toggle('is-on', k <= i); b.setAttribute('aria-pressed', k === i ? 'true' : 'false'); });
-    wins.forEach(function (w) { var on = +w.getAttribute('data-at') <= i; w.classList.toggle('is-done', on); w.classList.toggle('is-new', on && +w.getAttribute('data-at') === i && i > 0); });
+    stops.forEach(function (b, k) { b.classList.toggle('is-on', k <= i); b.classList.toggle('is-cur', k === i); });
+    wins.forEach(function (w) { var at = +w.getAttribute('data-at'), on = at <= i; w.classList.toggle('is-done', on); w.classList.toggle('is-new', on && at === i && i > 0); });
   }
-  function stop() { if (timer) { clearInterval(timer); timer = null; } play.textContent = 'Play the journey'; }
-  function run() {
-    if (timer) { stop(); return; }
-    var i = +range.value >= 4 ? 0 : +range.value; set(i);
-    play.textContent = 'Pause';
-    timer = setInterval(function () { i++; set(i); if (i >= 4) stop(); }, 1500);
-  }
-  range.addEventListener('input', function () { stop(); set(range.value); });
-  stops.forEach(function (b) { b.addEventListener('click', function () { stop(); set(b.getAttribute('data-i')); }); });
-  play.addEventListener('click', run);
-  set(0);
   var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!calm && 'IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { io.disconnect(); setTimeout(run, 400); } }); }, { threshold: 0.5 });
-    io.observe(root);
+  if (calm) { set(4, 1); return; }
+  var ticking = false;
+  function update() {
+    ticking = false;
+    var r = root.getBoundingClientRect(), vh = window.innerHeight || 800;
+    var start = vh * 0.9, span = Math.max(r.height * 0.8, vh * 0.6);
+    var p = Math.max(0, Math.min(1, (start - r.top) / span));
+    set(Math.min(4, Math.floor(p * 4.999)), p);
   }
+  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  window.addEventListener('resize', update);
+  update();
 })();
 </script>
 
