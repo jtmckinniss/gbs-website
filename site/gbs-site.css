@@ -1252,3 +1252,14 @@ body:has(.tag-bar) #footer { padding-bottom: calc(96px + env(safe-area-inset-bot
   .pj-ring-fg, .pj-win, .pj-box, .pj-tick, .pj-stop { transition: none; }
   .pj-win.is-new, .pj-cap.is-in { animation: none; }
 }
+
+/* Hero: the "free" note is attached to the call button, so it can never point at Book a class */
+.hero-btns { align-items: flex-start; }
+.free-wrap { display: flex; flex-direction: column; align-items: flex-start; }
+.free-note { display: flex; align-items: flex-start; gap: 6px; margin-top: 6px; padding-left: 18px; }
+.free-note svg { flex: 0 0 auto; }
+.free-note .hand { margin: 22px 0 0; font-size: 23px; line-height: 1.1; max-width: 230px; }
+/* Side by side: the note hangs under the call button. Stacked (set by script): the note sits in the flow between the two buttons. */
+.hero-btns:not(.is-stacked) { margin-bottom: 84px; }
+.hero-btns:not(.is-stacked) .free-wrap { position: relative; }
+.hero-btns:not(.is-stacked) .free-note { position: absolute; top: 100%; left: 0; width: 340px; }
