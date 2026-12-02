@@ -1170,7 +1170,7 @@ html { scroll-behavior: smooth; }
 }
 
 /* Tool as one app panel: framed shell, dark title bar, hard offset shadow (Nov 24) */
-.trx { margin-top: 28px; background: var(--cream-soft); border: 1.5px solid var(--ink); box-shadow: 10px 10px 0 var(--kale); }
+.trx { margin-top: 28px; background: var(--cream-soft); border: 1.5px solid var(--ink); box-shadow: 6px 6px 0 var(--kale); }
 .trx .trx-top { background: var(--kale); margin: 0; padding: 16px 24px; gap: 20px; }
 .trx-app-t { flex: 0 0 auto; font: 700 12px/1 var(--body); letter-spacing: 0.14em; text-transform: uppercase; color: #fff; }
 .trx .trx-prog { background: var(--kale-rule); border: 0; height: 8px; }
