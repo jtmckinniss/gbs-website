@@ -135,6 +135,7 @@
       card.appendChild(el('p', 'cq-result-body', 'That’s common, and it’s exactly what we’re here for. A free 15-minute Care Navigation Call with our Client Success Manager will get you to the right stage of care and the right professional.'));
       var b = el('a', 'cq-cta', 'Book a free call');
       b.href = CARE_NAV_URL;
+      b.addEventListener('click', function () { setTimeout(function () { close(true); }, 0); }); // hand off to the call popup without leaving the quiz open behind it
       deadLink(b);
       card.appendChild(b);
     }
@@ -156,10 +157,10 @@
     renderQuestion();
   }
 
-  function close() {
+  function close(handoff) {
     overlay.setAttribute('hidden', '');
     document.documentElement.classList.remove('cq-lock');
-    if (lastFocus && lastFocus.focus) lastFocus.focus();
+    if (!handoff && lastFocus && lastFocus.focus) lastFocus.focus();
   }
 
   document.addEventListener('click', function (e) {

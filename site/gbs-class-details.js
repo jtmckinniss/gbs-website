@@ -41,11 +41,11 @@
   function build() {
     wrap = document.createElement('div');
     wrap.className = 'cnm cd'; wrap.hidden = true;
-    wrap.innerHTML = '<div class="cnm-backdrop" data-cd-close></div><div class="cnm-panel cd-panel" role="dialog" aria-modal="true" aria-labelledby="cd-h"><button type="button" class="cnm-x" data-cd-close aria-label="Close">&times;</button><p class="eyebrow">Details &amp; prerequisites</p><h2 class="h2-sm" id="cd-h"></h2><p class="meta cd-m"></p><p class="muted cd-o"></p><div class="cd-secs"></div><a class="btn btn-butter mt-m" target="_blank" rel="noopener" data-quiz-trigger="training" href="' + BOOK + '">Book now</a></div>';
+    wrap.innerHTML = '<div class="cnm-backdrop" data-cd-close></div><div class="cnm-panel cd-panel" role="dialog" aria-modal="true" aria-labelledby="cd-h"><button type="button" class="cnm-x" data-cd-close aria-label="Close">&times;</button><p class="eyebrow">Details &amp; prerequisites</p><h2 class="h2-sm" id="cd-h"></h2><p class="meta cd-m"></p><p class="muted cd-o"></p><div class="cd-secs"></div><a class="btn btn-butter mt-m cd-book" target="_blank" rel="noopener" data-quiz-trigger="training" href="' + BOOK + '">Book now</a></div>';
     document.body.appendChild(wrap);
     wrap.addEventListener('click', function (e) {
       if (e.target.closest('[data-cd-close]')) close();
-      else if (e.target.closest('[data-quiz-trigger]')) close(true);
+      else if (e.target.closest('[data-quiz-trigger], .cd-book')) close(true);
     });
   }
   function el(tag, cls, txt) { var n = document.createElement(tag); if (cls) n.className = cls; if (txt) n.textContent = txt; return n; }
@@ -56,7 +56,9 @@
     wrap.querySelector('#cd-h').textContent = c.t;
     wrap.querySelector('.cd-m').textContent = c.m;
     wrap.querySelector('.cd-o').textContent = c.o;
-    var bk = wrap.querySelector('.cd-panel [data-quiz-trigger]'); var u = k === 'puppy' ? PUPPY_BOOK : BOOK; bk.href = u; bk.setAttribute('data-book-url', u);
+    var bk = wrap.querySelector('.cd-panel .cd-book'); var u = k === 'puppy' ? PUPPY_BOOK : BOOK; bk.href = u;
+    // 1-on-1 books directly; group classes run the readiness quiz first
+    if (k === 'oneonone') { bk.removeAttribute('data-quiz-trigger'); bk.removeAttribute('data-book-url'); } else { bk.setAttribute('data-quiz-trigger', 'training'); bk.setAttribute('data-book-url', u); }
     var box = wrap.querySelector('.cd-secs'); box.innerHTML = '';
     // Checklist first: "Who can attend" merged into "Before your first class/session" (checkmarks).
     // Everything else renders as plain bullets.

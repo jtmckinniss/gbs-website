@@ -23,14 +23,14 @@
         '<p class="cnm-tag">Judgement Free Behavior Care. At Every Stage.</p>' +
         '<p class="cnm-lede">Booking your call also sets up your Gigi\'s Behavior client account, so your care team has what they need from the start.</p>' +
         '<ol class="cnm-steps">' +
-          step(1, 'Create your account', 'Your name and contact information.') +
-          step(2, 'Tell us about your dog', 'A few details about your dog.') +
+          step(1, 'Create your account', 'Your name and contact information. It takes about two minutes.') +
+          step(2, 'Tell us about your animal', 'A few details about your animal.') +
           step(3, 'Pick a time', 'Choose a time for your free 15-minute call with our Client Success Manager.') +
         '</ol>' +
-        '<div class="cnm-actions"><a class="btn btn-teal cnm-go" href="' + VELLO_URL + '" target="_blank" rel="noopener">Continue</a>' +
+        '<div class="cnm-actions"><a class="btn btn-teal cnm-go" href="' + VELLO_URL + '" target="_blank" rel="noopener">Continue to scheduling</a>' +
         '<button type="button" class="cnm-later" data-cnm-close>Not now</button>' +
         '<span class="hand cnm-note" aria-hidden="true">it\'s free, and only 15 minutes</span></div>' +
-        '<p class="tiny muted cnm-fine">You\'ll finish on our client booking site.</p>' +
+        '<p class="tiny muted cnm-fine">You\'ll finish on our client booking site. You can book the call without a referral. A Care Navigation Call does not guarantee immediate scheduling.</p>' +
       '</div>';
     document.body.appendChild(wrap);
     wrap.addEventListener('click', function (e) { if (e.target.closest('[data-cnm-close]') || e.target.closest('.cnm-go')) close(); });

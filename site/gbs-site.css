@@ -1301,3 +1301,14 @@ body:has(.tag-bar) #footer { padding-bottom: calc(96px + env(safe-area-inset-bot
   .pj2-dot, .pj2-when, .pj2-cap { transition: none; }
   .pj2-stage.is-new .pj-win { animation: none; }
 }
+
+/* Care Navigation Call footnote (Justin, Dec 3) */
+.cnc-foot { margin: 12px 0 0; font-size: 12.5px; line-height: 1.45; color: var(--ink-2); font-style: italic; }
+.on-black .cnc-foot, .on-kale .cnc-foot, .cnc-foot-dark { color: var(--n300); }
+/* 1-on-1 Training vs Modification comparison */
+.cmp-note { margin: 16px 0 0; padding: 14px 16px; border-left: 4px solid var(--teal-deep); background: #fff; font-size: 15px; line-height: 1.5; color: var(--ink-2); }
+.cmp-note strong { color: var(--ink); }
+.cmp-note a { color: var(--teal-text); font-weight: 700; }
+.cat-note { margin: 28px 0 0; text-align: center; font-size: 16px; color: var(--n100); }
+.cat-note .hand { margin-right: 6px; font-size: 22px; color: var(--butter); }
+.cat-note a { color: var(--teal); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
