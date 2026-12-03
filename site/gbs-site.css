@@ -1312,3 +1312,8 @@ body:has(.tag-bar) #footer { padding-bottom: calc(96px + env(safe-area-inset-bot
 .cat-note { margin: 28px 0 0; text-align: center; font-size: 16px; color: var(--n100); }
 .cat-note .hand { margin-right: 6px; font-size: 22px; color: var(--butter); }
 .cat-note a { color: var(--teal); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Progress journey: desktop pin + longer scroll runway (Justin, Dec 3) */
+.pj2-pin.is-pinned { height: auto; padding-bottom: 1100px; }
+.pj2-pin.is-pinned .pj2 { position: sticky; top: calc(50vh - 200px); }
+.pj2-pin.is-pinned .pj2-draw, .pj2-pin.is-pinned .pj2-walker { transition: stroke-dashoffset .35s ease-out, transform .35s ease-out; }
