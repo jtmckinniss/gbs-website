@@ -1315,7 +1315,10 @@ body:has(.tag-bar) #footer { padding-bottom: calc(96px + env(safe-area-inset-bot
 
 /* Progress journey: desktop pin + longer scroll runway (Justin, Dec 3) */
 .pj2-pin.is-pinned::after { content: ""; display: block; height: 1100px; } /* runway inside the content box so sticky can travel */
-.pj2-pin.is-pinned .pj2 { position: sticky; top: calc(50vh - 200px); }
+.pj2-pin.is-pinned .pj2-stick { position: sticky; }
+.pj2-pin.is-pinned .pj-head { margin-bottom: 28px; }
+.pj2-pin.is-pinned .pj2-stage { padding-top: 130px; }
+.pj2-pin.is-pinned .pj2-stage:nth-child(even) .pj2-dot { top: 94px; }
 .pj2-pin.is-pinned .pj2-draw, .pj2-pin.is-pinned .pj2-walker { transition: stroke-dashoffset .35s ease-out, transform .35s ease-out; }
 
 /* Homepage tightening + service-page small wins (Justin, Dec 3) */

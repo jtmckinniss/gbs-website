@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&amp;family=Gluten:wght@100..900&amp;family=Montserrat:wght@400;500;600;700;800&amp;display=swap">
-<link rel="stylesheet" href="gbs-site.css?v=20261203all">
+<link rel="stylesheet" href="gbs-site.css?v=20261203hd">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -196,16 +196,18 @@
 
 <section id="progress" class="band on-soft rule-top">
   <div class="wrap">
+    <div class="pj2-pin" id="pj-pin">
+    <div class="pj2-stick" id="pj-stick">
     <div class="center pj-head">
       <h2 class="h2">What progress looks like</h2>
       <p class="hand pj-hint">(hint: it's not perfection)</p>
       <p class="lede">Success is fewer reactions, shorter recovery and calmer days for your dog and your family. Here's how small wins add up along the way.</p>
     </div>
-    <div class="pj2-pin" id="pj-pin">
     <div class="pj2" id="pj">
       <svg class="pj2-svg" aria-hidden="true"><path class="pj2-base"/><path class="pj2-draw"/></svg>
       <span class="pj2-walker" aria-hidden="true"></span>
       <ol class="pj2-stages" aria-label="An example journey"><li class="pj2-stage" data-i="0"><span class="pj2-dot" aria-hidden="true"></span><div class="pj2-body"><p class="pj2-when">Week 1</p><p class="pj2-cap">Day one isn't about fixing anything. It's about understanding your dog and building a plan together.</p></div></li><li class="pj2-stage" data-i="1"><span class="pj2-dot" aria-hidden="true"></span><div class="pj2-body"><p class="pj2-when">Month 1</p><p class="pj2-cap">The first wins are small, and they count.</p><ul class="pj2-wins"><li class="pj-win"><span class="pj-box"><svg class="pj-tick" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13 C 6 15, 8 17, 9.5 19 C 12 13, 16 8, 21 4"/></svg></span><span class="pj-txt">Took a treat at the vet</span></li><li class="pj-win"><span class="pj-box"><svg class="pj-tick" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13 C 6 15, 8 17, 9.5 19 C 12 13, 16 8, 21 4"/></svg></span><span class="pj-txt">Settled when the doorbell rang</span></li></ul></div></li><li class="pj2-stage" data-i="2"><span class="pj2-dot" aria-hidden="true"></span><div class="pj2-body"><p class="pj2-when">Month 2</p><p class="pj2-cap">Hard days still happen. Your dog bounces back faster.</p><ul class="pj2-wins"><li class="pj-win"><span class="pj-box"><svg class="pj-tick" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13 C 6 15, 8 17, 9.5 19 C 12 13, 16 8, 21 4"/></svg></span><span class="pj-txt">Bounced back faster after a bark</span></li></ul></div></li><li class="pj2-stage" data-i="3"><span class="pj2-dot" aria-hidden="true"></span><div class="pj2-body"><p class="pj2-when">Month 4</p><p class="pj2-cap">Moments that used to be hard start to feel manageable.</p><ul class="pj2-wins"><li class="pj-win"><span class="pj-box"><svg class="pj-tick" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13 C 6 15, 8 17, 9.5 19 C 12 13, 16 8, 21 4"/></svg></span><span class="pj-txt">Walked past the neighbor's dog</span></li></ul></div></li><li class="pj2-stage" data-i="4"><span class="pj2-dot" aria-hidden="true"></span><div class="pj2-body"><p class="pj2-when">Month 6</p><p class="pj2-cap">Calmer days are the new normal.</p><ul class="pj2-wins"><li class="pj-win"><span class="pj-box"><svg class="pj-tick" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13 C 6 15, 8 17, 9.5 19 C 12 13, 16 8, 21 4"/></svg></span><span class="pj-txt">Loose leash for a whole block</span></li><li class="pj-win"><span class="pj-box"><svg class="pj-tick" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13 C 6 15, 8 17, 9.5 19 C 12 13, 16 8, 21 4"/></svg></span><span class="pj-txt">Napped while we were out</span></li></ul></div></li></ol>
+    </div>
     </div>
     </div>
     <p class="center tiny muted pj2-note">An example journey. Every dog's timeline is different.</p>
@@ -226,12 +228,15 @@
   var svg = root.querySelector('.pj2-svg'), base = root.querySelector('.pj2-base'), draw = root.querySelector('.pj2-draw'), walker = root.querySelector('.pj2-walker');
   var stages = [].slice.call(root.querySelectorAll('.pj2-stage')), dots = stages.map(function (s) { return s.querySelector('.pj2-dot'); });
   var total = 0, marks = [], calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var pin = document.getElementById('pj-pin'), pinned = false;
+  var pin = document.getElementById('pj-pin'), stick = document.getElementById('pj-stick'), pinned = false;
   function setPin() {
     // Pin only on wide screens where the whole journey fits under the header; phones keep the natural scroll
-    var fits = window.innerWidth > 900 && root.offsetHeight + 160 < window.innerHeight;
+    // The heading pins with the journey, so the whole block has to fit below the site header
+    var vh = window.innerHeight, h = stick.offsetHeight, head = 88, bar = 44;
+    var fits = window.innerWidth > 900 && h + head + bar + 24 < vh;
     pinned = !calm && fits;
     pin.classList.toggle('is-pinned', pinned);
+    stick.style.top = pinned ? Math.max(head + 12, Math.round(head + (vh - head - bar - h) / 2)) + 'px' : '';
   }
   function build() {
     var r = root.getBoundingClientRect(), pts = dots.map(function (d) { var b = d.getBoundingClientRect(); return [b.left + b.width / 2 - r.left, b.top + b.height / 2 - r.top]; });
@@ -267,8 +272,8 @@
     var r = root.getBoundingClientRect(), vh = window.innerHeight || 800, p;
     if (pinned) {
       // Desktop: the journey holds in place while you scroll through a longer runway, so each scroll moves it gently
-      var pr = pin.getBoundingClientRect(), top = parseFloat(getComputedStyle(root).top) || 0;
-      p = (top - pr.top) / Math.max(pr.height - r.height, 1);
+      var pr = pin.getBoundingClientRect(), top = parseFloat(stick.style.top) || 0;
+      p = (top - pr.top) / Math.max(pr.height - stick.offsetHeight, 1);
     } else {
       p = (vh * 0.78 - r.top) / Math.max(r.height * 0.85, 1);
     }
