@@ -1314,6 +1314,22 @@ body:has(.tag-bar) #footer { padding-bottom: calc(96px + env(safe-area-inset-bot
 .cat-note a { color: var(--teal); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 
 /* Progress journey: desktop pin + longer scroll runway (Justin, Dec 3) */
-.pj2-pin.is-pinned { height: auto; padding-bottom: 1100px; }
+.pj2-pin.is-pinned::after { content: ""; display: block; height: 1100px; } /* runway inside the content box so sticky can travel */
 .pj2-pin.is-pinned .pj2 { position: sticky; top: calc(50vh - 200px); }
 .pj2-pin.is-pinned .pj2-draw, .pj2-pin.is-pinned .pj2-walker { transition: stroke-dashoffset .35s ease-out, transform .35s ease-out; }
+
+/* Homepage tightening + service-page small wins (Justin, Dec 3) */
+.doors-note { margin: 22px 0 0; font-size: 15px; color: var(--ink-2); }
+.doors-foot { margin-top: 4px; }
+.vet-slim { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 48px; }
+.vet-slim > div:first-child { flex: 1 1 520px; }
+.wins-strip { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-top: 36px; padding: 18px 20px; border: 1px dashed var(--line); background: var(--cream-soft); }
+.wins-h { margin: 0; }
+.wins-h .hand { font-size: 24px; color: var(--teal-text); }
+.wins-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; flex: 1 1 auto; }
+.wins-list .pj-win { padding: 8px 12px; }
+.wins-list .pj-txt { font-size: 17px; }
+.wins-list .pj-box { width: 22px; height: 22px; }
+.wins-list .pj-tick { width: 17px; height: 17px; }
+.ft-addr { margin: 0 0 6px; }
+.ft-addr a { color: var(--teal); text-decoration: underline; text-underline-offset: 3px; }
