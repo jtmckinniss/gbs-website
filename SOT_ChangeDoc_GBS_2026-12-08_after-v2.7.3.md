@@ -148,6 +148,13 @@ D1, D4, D6, D8, D10, D11, D12, D13, D16, D17, D18. Nothing in this round changes
 
 ---
 
+### C13. Cost page: Medicine-led Modification (§14.5) [Dec 15]
+
+| # | Change | Status |
+|---|---|---|
+| C13.1 | **Medicine-led Modification Session (Virtual), individual session: $150** (was $140). The 4- and 8-session bundles stay $480 and $900. Update the §14.5 table. | LOCKED |
+| C13.2 | **Card order on the Cost page:** full sessions on the top row (Virtual, @ Gigi's, In-Home), then the Mini Sessions (Virtual, @ Gigi's). Use the same order in the §14.5 table. | LOCKED |
+
 ## D. Not adopted from the outside review (Dec 3), for the record
 
 | Suggestion | Decision |
