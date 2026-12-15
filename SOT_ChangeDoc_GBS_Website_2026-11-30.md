@@ -221,7 +221,7 @@
 
 | Session | Length | Individual | 4-session bundle | 8-session bundle |
 |---|---|---|---|---|
-| Medicine-led Modification Session (Virtual) | 40 min | $140 | $480 | $900 |
+| Medicine-led Modification Session (Virtual) | 40 min | $150 | $480 | $900 |
 | Medicine-led Modification Session (@ Gigi's) | 40 min | $175 | $600 | $1,150 |
 | Medicine-led Modification Mini Session (Virtual) | 20 min | none (bundles only) | $135 | $270 |
 | Medicine-led Modification Mini Session (@ Gigi's) | 20 min | none (bundles only) | $175 | $335 |
