@@ -1,6 +1,6 @@
 # SOT Change Doc: Gigi's Behavior after v2.7.3
 
-**Covers:** website decisions made Dec 2 (after v2.7.3 was saved, 12:35 p.m.) through Dec 3, 2026, checked against the site on staging.
+**Covers:** website decisions made Dec 2 (after v2.7.3 was saved, 12:35 p.m.) through Dec 3, 2026, plus the Dec 15 Cost page change (C13), checked against the site on staging.
 **Prepared by:** Claude for JM, 2026-12-08.
 **Base document:** `WIP_GBS_BrandMessaging_2026-12-02_Claude_v2.7.3.md`. Section numbers (§) and decision IDs (D) refer to it.
 **Proposed result:** v2.7.4.
@@ -146,14 +146,14 @@ D1, D4, D6, D8, D10, D11, D12, D13, D16, D17, D18. Nothing in this round changes
 | C12.1 | **A "small wins we love" strip on each service page,** below the how-it-works content: a handwritten label, two checked wins and a link "What progress looks like" to the homepage journey. Training: Loose leash for a whole block; Took a treat at the vet. Modification: Settled when the doorbell rang; Walked past the neighbor's dog. Medicine: Bounced back faster after a bark; Napped while we were out. | LOCKED |
 | C12.2 | **Wins come only from the homepage journey's set,** so they stay consistent site-wide. | LOCKED |
 
----
-
 ### C13. Cost page: Medicine-led Modification (§14.5) [Dec 15]
 
 | # | Change | Status |
 |---|---|---|
 | C13.1 | **Medicine-led Modification Session (Virtual), individual session: $150** (was $140). The 4- and 8-session bundles stay $480 and $900. Update the §14.5 table. | LOCKED |
 | C13.2 | **Card order on the Cost page:** full sessions on the top row (Virtual, @ Gigi's, In-Home), then the Mini Sessions (Virtual, @ Gigi's). Use the same order in the §14.5 table. | LOCKED |
+
+---
 
 ## D. Not adopted from the outside review (Dec 3), for the record
 
