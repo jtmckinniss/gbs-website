@@ -1336,3 +1336,8 @@ body:has(.tag-bar) #footer { padding-bottom: calc(96px + env(safe-area-inset-bot
 .wins-list .pj-tick { width: 17px; height: 17px; }
 .ft-addr { margin: 0 0 6px; }
 .ft-addr a { color: var(--teal); text-decoration: underline; text-underline-offset: 3px; }
+
+/* "about two minutes" sits under the lede and points down into the quiz (Dec 15) */
+.trx-note-d { display: inline-flex; align-items: flex-start; gap: 4px; margin: 10px 0 -18px 4px; }
+.trx-note-d .hand { font-size: 22px; line-height: 1; font-weight: 250; transform: rotate(-2deg); display: inline-block; color: var(--teal-text); margin-top: 4px; }
+.trx-note-d svg { width: 34px; height: 44px; flex: 0 0 auto; }
