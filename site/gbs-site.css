@@ -1341,3 +1341,11 @@ body:has(.tag-bar) #footer { padding-bottom: calc(96px + env(safe-area-inset-bot
 .trx-note-d { display: inline-flex; align-items: flex-start; gap: 4px; margin: 10px 0 -18px 4px; }
 .trx-note-d .hand { font-size: 22px; line-height: 1; font-weight: 250; transform: rotate(-2deg); display: inline-block; color: var(--teal-text); margin-top: 4px; }
 .trx-note-d svg { width: 34px; height: 44px; flex: 0 0 auto; }
+
+/* Current Clients: on phones and tablets the jump buttons sit above the example portal (Dec 17) */
+.cp-jump-hero { display: none; }
+@media (max-width: 991px) {
+  #portal-login .split > * { flex-basis: 100%; }
+  .cp-jump-hero { display: grid; grid-template-columns: 1fr; margin-top: 28px; }
+  .cp-jump { display: none; }
+}
