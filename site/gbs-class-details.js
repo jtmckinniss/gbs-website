@@ -3,6 +3,7 @@
 (function () {
   var BOOK = 'https://gigisbehavior.as.me/schedule/f381a863';
   var PUPPY_BOOK = BOOK; // all classes book through one page (Justin, Nov 24)
+  var CALL_URL = 'https://app.vello.idexx.com/book/hcNFo5meTuC2VaM_ydL3mw'; // 1-on-1 books through Vello (team ask, Dec 16), same link as gbs-call-modal.js
   var WEBINAR = 'Complete our complimentary How to Train / Dog Body Language webinar before your first class (added when you book)';
   var VAX = 'Fully vaccinated by a veterinarian against rabies, distemper, parvovirus and Bordetella';
   var FAMILY = 'An adult family member attends every class';
@@ -58,7 +59,7 @@
     wrap.querySelector('.cd-o').textContent = c.o;
     var bk = wrap.querySelector('.cd-panel .cd-book'); var u = k === 'puppy' ? PUPPY_BOOK : BOOK; bk.href = u;
     // 1-on-1 books directly; group classes run the readiness quiz first
-    if (k === 'oneonone') { bk.removeAttribute('data-quiz-trigger'); bk.removeAttribute('data-book-url'); } else { bk.setAttribute('data-quiz-trigger', 'training'); bk.setAttribute('data-book-url', u); }
+    if (k === 'oneonone') { bk.href = CALL_URL; bk.textContent = 'Book a call'; bk.removeAttribute('data-quiz-trigger'); bk.removeAttribute('data-book-url'); } else { bk.textContent = 'Book now'; bk.setAttribute('data-quiz-trigger', 'training'); bk.setAttribute('data-book-url', u); }
     var box = wrap.querySelector('.cd-secs'); box.innerHTML = '';
     // Checklist first: "Who can attend" merged into "Before your first class/session" (checkmarks).
     // Everything else renders as plain bullets.
@@ -81,7 +82,8 @@
   }
   function close(keep) {
     if (!wrap || wrap.hidden) return;
-    wrap.hidden = true; document.documentElement.classList.remove('cnm-lock');
+    wrap.hidden = true;
+    if (!document.querySelector('.cnm:not([hidden])')) document.documentElement.classList.remove('cnm-lock'); // keep the lock if the call popup just opened
     if (!keep && last && last.focus) last.focus();
   }
   document.addEventListener('click', function (e) {
