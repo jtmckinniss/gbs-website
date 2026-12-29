@@ -21,4 +21,12 @@ RewriteEngine On
 RewriteRule ^submitphotovideo/?$ /client-portal.html#photos-videos [R=301,NE,NC,L]
 RewriteRule ^urgentbehavior/?$ /client-portal.html#urgent [R=301,NE,NC,L]
 RewriteRule ^rxquestions/?$ /client-portal.html#questions [R=301,NE,NC,L]
+
+# Mistyped or old addresses: show the branded "page not found" page.
+# (GoDaddy doesn't apply the ErrorDocument line above, so this serves it directly.
+# 404.html carries a noindex tag, so search engines won't list these addresses.)
+RewriteCond %{REQUEST_URI} !^/\.well-known/
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ /404.html [L]
 </IfModule>
