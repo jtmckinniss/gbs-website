@@ -1,6 +1,9 @@
 # Gigi's Behavior — GoDaddy cPanel (Apache) config
 DirectoryIndex index.html
 
+# Custom "page not found" page (still returns a real 404 status)
+ErrorDocument 404 /404.html
+
 # Old GoDaddy Websites + Marketing pages -> new pages (301 permanent)
 RedirectMatch 301 ^/000061752018/?$ /client-portal.html
 RedirectMatch 301 ^/for-vets/?$ /referring-vets.html
@@ -10,3 +13,12 @@ RedirectMatch 301 ^/specialties-(&|%26)-services/?$ /#stages
 RedirectMatch 301 ^/service-prices-(&|%26)-packages/?$ /pricing.html
 # Team page removed for launch (Phase 2)
 RedirectMatch 302 ^/meet-the-team\.html$ /
+
+# Short links used in client emails and texts -> the matching card on Current Clients (301 permanent).
+# Case-insensitive, trailing slash optional. NE keeps the #anchor from being encoded.
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteRule ^submitphotovideo/?$ /client-portal.html#photos-videos [R=301,NE,NC,L]
+RewriteRule ^urgentbehavior/?$ /client-portal.html#urgent [R=301,NE,NC,L]
+RewriteRule ^rxquestions/?$ /client-portal.html#questions [R=301,NE,NC,L]
+</IfModule>

@@ -47,3 +47,18 @@
   from = "/service-prices-%26-packages"
   to = "/pricing.html"
   status = 301
+
+[[redirects]]
+  from = "/submitphotovideo"
+  to = "/client-portal.html#photos-videos"
+  status = 301
+
+[[redirects]]
+  from = "/urgentbehavior"
+  to = "/client-portal.html#urgent"
+  status = 301
+
+[[redirects]]
+  from = "/rxquestions"
+  to = "/client-portal.html#questions"
+  status = 301
